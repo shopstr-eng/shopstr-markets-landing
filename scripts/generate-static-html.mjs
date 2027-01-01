@@ -594,4 +594,76 @@ for (const route of routes) {
   console.log(`Generated: ${outPath}`);
 }
 
+const NOT_FOUND_BODY = `
+<div style="min-height:100vh;font-family:system-ui,sans-serif;">
+  ${NAV_HTML}
+  <main style="max-width:40rem;margin:0 auto;padding:8rem 2rem 6rem;text-align:center;">
+    <h1 style="font-size:3rem;font-weight:900;margin-bottom:1rem;">404 Not Found</h1>
+    <p style="font-size:1.25rem;color:#6b7280;line-height:1.7;margin-bottom:2rem;">
+      The page you are looking for doesn't exist or might have been moved.
+    </p>
+    <p style="margin-bottom:2rem;">
+      <a href="/" style="background:#a438ba;color:#fff;padding:0.75rem 1.5rem;border-radius:0.5rem;font-weight:700;display:inline-block;">Back to Home</a>
+    </p>
+    <nav aria-label="Helpful links">
+      <a href="/llms.txt">Agent guidance</a> ·
+      <a href="/sitemap.xml">Sitemap</a> ·
+      <a href="/faq">FAQ</a>
+    </nav>
+  </main>
+  ${FOOTER_HTML}
+</div>`.trim();
+
+let notFoundHtml = baseHtml;
+notFoundHtml = notFoundHtml.replace(
+  /<title>[^<]*<\/title>/,
+  "<title>404 Not Found | Shopstr Markets</title>",
+);
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+  '<meta name="description" content="The requested Shopstr Markets page was not found." />',
+);
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/,
+  '<meta name="robots" content="noindex, follow" />',
+);
+notFoundHtml = notFoundHtml.replace(
+  /\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
+  "",
+);
+notFoundHtml = notFoundHtml.replace(
+  /\s*<link rel="alternate" type="text\/markdown" href="[^"]*" \/>/,
+  "",
+);
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
+  "",
+);
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/>/,
+  "",
+);
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
+  '<meta property="og:title" content="404 Not Found | Shopstr Markets" />',
+);
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+  '<meta property="og:description" content="The requested Shopstr Markets page was not found." />',
+);
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
+  '<meta name="twitter:title" content="404 Not Found | Shopstr Markets" />',
+);
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
+  '<meta name="twitter:description" content="The requested Shopstr Markets page was not found." />',
+);
+notFoundHtml = notFoundHtml.replace(
+  '<div id="root"></div>',
+  `<div id="root">${NOT_FOUND_BODY}</div>`,
+);
+writeFileSync(join(distDir, "404.html"), notFoundHtml, "utf-8");
+console.log(`Generated: ${join(distDir, "404.html")}`);
+
 console.log("Static HTML prerender complete.");

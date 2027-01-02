@@ -85,6 +85,7 @@ This is a modern landing page for Shopstr Markets, a permissionless marketplace 
 - **Build**: Vite for fast development and optimized builds
 - **TypeScript**: Full type safety across the application
 - **Production hosting**: Static deployment of the prebuilt export; the optional Node server is not used for publishing
+- **Vercel (optional, not live)**: `vercel.json` can publish the same `dist/public` export as a static CDN site. Production DNS stays on Replit until the owner approves a cutover. See `docs/vercel-migration.md`.
 - **Replit Integration**: Custom plugins for Replit environment
 
 ## Deployment Strategy
